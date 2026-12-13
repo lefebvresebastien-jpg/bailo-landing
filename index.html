@@ -102,6 +102,27 @@ h1 span{display:block}
 .does p{color:var(--ink-2);font-size:16px}
 .does-grid>div{border-top:3px solid var(--ink);padding-top:18px}
 
+/* parcours investisseur */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.path{padding:76px 0;border-top:1px solid var(--line)}
+.path h2{max-width:17em}
+.path .intro{color:var(--ink-2);margin:14px 0 40px;max-width:36em}
+.path-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:etape}
+.path-grid>div{border-top:3px solid var(--accent);padding-top:16px;counter-increment:etape}
+.path-grid>div::before{content:counter(etape);font-family:var(--display);font-weight:800;font-size:15px;color:var(--accent)}
+.path h3{font-size:20px;font-weight:700;margin:4px 0 2px}
+.path .mod{font-size:13px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.path p{color:var(--ink-2);font-size:15.5px}
+.compare{margin-top:48px;border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;max-width:760px}
+.compare table{width:100%;border-collapse:collapse;font-size:15.5px}
+.compare th,.compare td{padding:12px 18px;text-align:left;border-top:1px solid var(--line)}
+.compare thead th{border-top:0;background:var(--wash);font-family:var(--display);font-size:16px}
+.compare td:not(:first-child),.compare th:not(:first-child){text-align:center;width:24%}
+.compare .oui{color:var(--green);font-weight:700}
+.compare .non{color:var(--ink-3)}
+@media (max-width:900px){.path-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.path-grid{grid-template-columns:1fr}.compare th,.compare td{padding:10px 10px;font-size:14px}.compare thead th{font-size:13px}}
+
 /* quittance band */
 .band{background:var(--wash);padding:44px 0}
 .band .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -259,6 +280,34 @@ footer .logo{color:#fff;font-size:18px}
   </div>
 </section>
 
+<section class="path">
+  <div class="wrap">
+    <h2>Du compromis à la quittance, un seul outil</h2>
+    <p class="intro">Les logiciels de gestion locative s'arrêtent aux loyers. Bailo suit tout votre projet d'investisseur, de l'achat à la location.</p>
+    <div class="path-grid">
+      <div><h3>Financer</h3><div class="mod">Bailo Finance</div><p>Votre dossier banquier et votre cash-flow, saisis une seule fois.</p></div>
+      <div><h3>Rénover</h3><div class="mod">Bailo Chantier</div><p>Vos travaux, vos artisans et les photos du chantier, au même endroit.</p></div>
+      <div><h3>Louer</h3><div class="mod">Bailo Gestion</div><p>Bail, quittances, état des lieux, révision du loyer, régularisation des charges et une appli pour vos locataires.</p></div>
+      <div><h3>Piloter</h3><div class="mod">Bailo Patrimoine et Bnb</div><p>La vue d'ensemble de votre patrimoine, et la location courte durée si vous en faites.</p></div>
+    </div>
+    <div class="compare">
+      <table>
+        <thead><tr><th scope="col"><span class="sr-only">Fonction</span></th><th scope="col">Un logiciel de loyers</th><th scope="col">Bailo</th></tr></thead>
+        <tbody>
+          <tr><td>Loyers et quittances</td><td class="oui" aria-label="oui">✓</td><td class="oui" aria-label="oui">✓</td></tr>
+          <tr><td>Bail, état des lieux, révision du loyer</td><td class="oui" aria-label="oui">✓</td><td class="oui" aria-label="oui">✓</td></tr>
+          <tr><td>Régularisation des charges avec justificatifs</td><td class="non" aria-label="non">—</td><td class="oui" aria-label="oui">✓</td></tr>
+          <tr><td>Appli pour vos locataires</td><td class="non" aria-label="non">—</td><td class="oui" aria-label="oui">✓</td></tr>
+          <tr><td>Dossier banquier et cash-flow</td><td class="non" aria-label="non">—</td><td class="oui" aria-label="oui">✓</td></tr>
+          <tr><td>Suivi de chantier, artisans et photos</td><td class="non" aria-label="non">—</td><td class="oui" aria-label="oui">✓</td></tr>
+          <tr><td>Vue d'ensemble de votre patrimoine</td><td class="non" aria-label="non">—</td><td class="oui" aria-label="oui">✓</td></tr>
+          <tr><td>Location courte durée</td><td class="non" aria-label="non">—</td><td class="oui" aria-label="oui">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <div>
@@ -298,7 +347,7 @@ footer .logo{color:#fff;font-size:18px}
       <div class="plan">
         <h3>Complet</h3>
         <div class="price">29,90 €<small> /mois</small></div>
-        <div class="for">Les 5 modules</div>
+        <div class="for">Les 5 modules : Gestion, Finance, Chantier, Bnb, Patrimoine</div>
         <ul><li>Tout l'Investisseur</li><li>Bnb : location courte durée</li><li>Patrimoine : vue d'ensemble, projection</li></ul>
         <a class="btn ghost" href="#inscription" onclick="selectPlan('complet');showPaidForm()">Choisir Complet</a>
       </div>
